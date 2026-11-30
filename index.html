@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html>
+<head><title>전기철도기술사 합격노트</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a111d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="합격노트">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--bg:#eef1f5;--surface:#ffffff;--surface2:#f3f5f9;--ink:#0f1b2d;--ink2:#2c3a50;--muted:#5d6a7e;--line:#dde2ea;--line2:#c3ccd8;--accent:oklch(0.5 0.14 255);--btn:oklch(0.5 0.14 255);--accent-soft:oklch(0.92 0.035 255);--accent-ink:oklch(0.42 0.13 255);--amber:oklch(0.7 0.14 70);--red:oklch(0.56 0.17 25);--red-soft:oklch(0.94 0.03 25);--green:oklch(0.52 0.11 160);--green-soft:oklch(0.94 0.04 160);--paper:#fcfbf7;--rule:#d3dbe6;--margin:oklch(0.78 0.08 25);--kw-bg:oklch(0.93 0.07 85);--kw-fg:#3d2c00;--hide:#2c3a50;--hero:#14243f;--viewer:#d5dbe4}
+:root[data-theme="dark"]{--bg:#0a111d;--surface:#111a2a;--surface2:#172236;--ink:#e4e9f1;--ink2:#c3cddb;--muted:#8d99ac;--line:#223047;--line2:#34465f;--accent:oklch(0.66 0.12 255);--btn:oklch(0.52 0.14 255);--accent-soft:oklch(0.3 0.06 255);--accent-ink:oklch(0.8 0.09 255);--amber:oklch(0.8 0.13 75);--red:oklch(0.7 0.15 25);--red-soft:oklch(0.3 0.06 25);--green:oklch(0.74 0.12 160);--green-soft:oklch(0.3 0.05 160);--paper:#0f1828;--rule:#1f2d45;--margin:oklch(0.42 0.08 25);--kw-bg:oklch(0.4 0.07 85);--kw-fg:#fff4d6;--hide:#3d4f6e;--hero:#16294a;--viewer:#060b14}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+input,textarea,button{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}a:hover{color:var(--accent-ink)}
+</style>
+</helmet>
+<div style="max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:calc(92px + env(safe-area-inset-bottom))">
+<header style="position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 12px;border-bottom:1px solid var(--line)">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+<span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--accent)">PE · ELECTRIC RAILWAY</span>
+<span style="font-size:18px;font-weight:700;letter-spacing:-.01em">{{ headerTitle }}</span>
+</div>
+<button onClick="{{ toggleTheme }}" style="height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink2)">{{ themeLabel }} 모드</button>
+</header>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="background:var(--hero);color:#fff;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;opacity:.7">EXAM D-DAY</span>
+<span style="font:600 34px/1 'JetBrains Mono',monospace;letter-spacing:-.02em">{{ dday }}</span>
+<span style="font-size:12px;opacity:.75">{{ examDateText }}</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+<span style="font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;opacity:.7">전체 진척률</span>
+<span style="font:600 34px/1 'JetBrains Mono',monospace">{{ overall }}<span style="font-size:16px">%</span></span>
+<span style="font-size:12px;opacity:.75">{{ overallText }}</span>
+</div>
+</div>
+<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden"><div style="height:100%;width:{{ overallW }};background:#fff;border-radius:3px"></div></div>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;opacity:.9">시험일 설정<input type="date" value="{{ examDate }}" onChange="{{ onExamDate }}" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;height:34px;padding:0 10px;color-scheme:dark"></label>
+</div>
+
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">TODAY · {{ todayText }}</span><span style="font:600 11px 'JetBrains Mono',monospace;color:var(--accent)">연속 {{ streak }}일</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="background:var(--surface2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:var(--muted)">학습 시간</span>
+<span style="font:600 24px 'JetBrains Mono',monospace">{{ todayMin }}</span>
+<div style="display:flex;gap:6px"><button onClick="{{ subMin }}" style="flex:1;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12.5px">−15</button><button onClick="{{ addMin15 }}" style="flex:1;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12.5px">+15</button><button onClick="{{ addMin30 }}" style="flex:1;height:36px;border-radius:8px;border:0;background:var(--btn);color:#fff;font-size:12.5px;font-weight:600">+30</button></div>
+</div>
+<div style="background:var(--surface2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:var(--muted)">답안 작성</span>
+<span style="font:600 24px 'JetBrains Mono',monospace">{{ todaySheets }}<span style="font-size:14px"> 매</span></span>
+<div style="display:flex;gap:6px"><button onClick="{{ subSheet }}" style="flex:1;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12.5px">−1</button><button onClick="{{ addSheet }}" style="flex:2;height:36px;border-radius:8px;border:0;background:var(--btn);color:#fff;font-size:12.5px;font-weight:600">+1 매</button></div>
+</div>
+</div>
+</div>
+
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<span style="font-size:15px;font-weight:700">학습 기록</span>
+<div style="display:flex;background:var(--surface2);border-radius:9px;padding:3px">
+<sc-for list="{{ rangeOpts }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" style="height:30px;padding:0 12px;border:0;border-radius:7px;font-size:12px;font-weight:600;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }}">{{ o.label }}</button></sc-for>
+</div>
+</div>
+<div style="display:flex;gap:6px">
+<sc-for list="{{ metricOpts }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" style="height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--line);font-size:12px;font-weight:600;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sc-for>
+</div>
+<div style="display:flex;align-items:flex-end;gap:6px;height:150px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;min-width:0">
+<span style="font:600 10px 'JetBrains Mono',monospace;color:var(--muted)">{{ b.v }}</span>
+<div style="width:100%;max-width:26px;height:{{ b.h }};border-radius:6px 6px 2px 2px;background:{{ b.bg }}"></div>
+<span style="font-size:10.5px;color:{{ b.lc }};white-space:nowrap">{{ b.label }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)">
+<span>최근 7일 <strong style="color:var(--ink)">{{ weekMin }}</strong> · 답안 <strong style="color:var(--ink)">{{ weekSheets }}매</strong></span>
+<button onClick="{{ clearLogs }}" style="background:none;border:0;color:var(--muted);font-size:11.5px;text-decoration:underline">기록 비우기</button>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 2px 0"><span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">합격 로드맵 · 4 STAGES</span></div>
+<sc-for list="{{ stagesV }}" as="s" hint-placeholder-count="4">
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden">
+<button onClick="{{ s.toggle }}" style="width:100%;background:none;border:0;text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px;width:100%">
+<span style="width:36px;height:36px;flex:none;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font:600 13px 'JetBrains Mono',monospace">{{ s.code }}</span>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:700">{{ s.title }}</span><span style="font-size:12px;color:var(--muted)">{{ s.sub }}</span></div>
+<span style="font:600 16px 'JetBrains Mono',monospace;color:var(--accent-ink)">{{ s.pct }}%</span>
+</div>
+<div style="height:6px;width:100%;border-radius:3px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ s.barW }};background:var(--accent);border-radius:3px"></div></div>
+<div style="display:flex;justify-content:space-between;width:100%;font-size:11.5px;color:var(--muted)"><span>{{ s.doneText }}</span><span>{{ s.chev }}</span></div>
+</button>
+<sc-if value="{{ s.open }}">
+<div style="border-top:1px solid var(--line);padding:6px 10px 12px;display:flex;flex-direction:column">
+<sc-for list="{{ s.items }}" as="it">
+<div style="display:flex;align-items:center;gap:4px">
+<button onClick="{{ it.toggle }}" style="flex:1;display:flex;gap:12px;align-items:center;background:none;border:0;text-align:left;min-height:46px;padding:0 6px">
+<span style="width:22px;height:22px;flex:none;border-radius:6px;border:1.5px solid {{ it.bd }};background:{{ it.bg }};color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700">{{ it.mark }}</span>
+<span style="font-size:14px;line-height:1.45;color:{{ it.fg }};text-decoration:{{ it.deco }}">{{ it.text }}</span>
+</button>
+<button onClick="{{ it.remove }}" style="width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:16px">×</button>
+</div>
+</sc-for>
+<div style="display:flex;gap:8px;padding:8px 6px 0">
+<input value="{{ s.newText }}" onChange="{{ s.onNew }}" placeholder="체크리스트 항목 추가" style="flex:1;min-width:0;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);padding:0 12px;font-size:14px">
+<button onClick="{{ s.add }}" style="height:42px;padding:0 16px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:600;font-size:13.5px">추가</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<button onClick="{{ resetAll }}" style="align-self:center;margin-top:6px;background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;padding:8px">전체 데이터 초기화</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLib }}">
+<sc-if value="{{ pdfClosed }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<label style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:132px;border:1.5px dashed var(--line2);border-radius:16px;background:var(--surface);cursor:pointer;text-align:center;padding:0 16px">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--accent)">+ UPLOAD PDF</span>
+<span style="font-size:15.5px;font-weight:700">PDF 파일 추가</span>
+<span style="font-size:12px;color:var(--muted)">수험서 · 기출문제집 · KDS/KR 설계기준</span>
+<input type="file" accept="application/pdf,.pdf" onChange="{{ onUpload }}" style="display:none">
+</label>
+<span style="font-size:11.5px;color:var(--muted);padding:0 4px">파일은 이 기기의 브라우저 저장소에만 보관되며 서버로 전송되지 않습니다.</span>
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted);padding:8px 2px 0">내 자료 · {{ pdfCount }}</span>
+<sc-if value="{{ pdfEmpty }}"><div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px">아직 업로드한 자료가 없습니다.</div></sc-if>
+<sc-for list="{{ pdfList }}" as="p">
+<div style="display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 12px">
+<button onClick="{{ p.open }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:0">
+<span style="width:40px;height:50px;flex:none;border-radius:6px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font:600 10px 'JetBrains Mono',monospace;color:var(--red)">PDF</span>
+<span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.name }}</span><span style="font-size:11.5px;color:var(--muted)">{{ p.meta }}</span></span>
+</button>
+<button onClick="{{ p.remove }}" style="height:36px;padding:0 10px;border:0;background:none;color:var(--muted);font-size:12px">삭제</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ pdfIsOpen }}">
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 12px">
+<button onClick="{{ closePdf }}" style="height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;flex:none">← 목록</button>
+<span style="flex:1;min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ pdfName }}</span>
+<span style="font:600 12px 'JetBrains Mono',monospace;color:var(--muted);flex:none">{{ pdfPage }} / {{ pdfPages }}</span>
+</div>
+<div ref="{{ wrapRef }}" onTouchStart="{{ onTS }}" onTouchEnd="{{ onTE }}" style="height:56vh;overflow:auto;background:var(--viewer);padding:10px;position:relative">
+<canvas ref="{{ canvasRef }}" style="display:block;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)"></canvas>
+<sc-if value="{{ pdfLoading }}"><div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px">불러오는 중…</div></sc-if>
+</div>
+<div style="padding:10px 16px 0;display:flex;flex-direction:column;gap:10px">
+<input type="range" min="1" max="{{ pdfPages }}" value="{{ pdfPage }}" onChange="{{ onPageRange }}" style="width:100%;accent-color:var(--accent)">
+<div style="display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center">
+<button onClick="{{ prevPage }}" style="height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px">‹</button>
+<div style="display:flex;justify-content:center;align-items:center;gap:6px">
+<button onClick="{{ zoomOut }}" style="width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:17px">−</button>
+<span style="font:600 12px 'JetBrains Mono',monospace;width:46px;text-align:center">{{ zoomPct }}</span>
+<button onClick="{{ zoomIn }}" style="width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:17px">+</button>
+<button onClick="{{ toggleBm }}" style="height:40px;padding:0 12px;border-radius:10px;border:1px solid {{ bmBd }};background:{{ bmBg }};color:{{ bmFg }};font-size:12.5px;font-weight:600">{{ bmLabel }}</button>
+</div>
+<button onClick="{{ nextPage }}" style="height:48px;border-radius:12px;border:0;background:var(--btn);color:#fff;font-size:20px">›</button>
+</div>
+<span style="font-size:11px;color:var(--muted);text-align:center">좌우 스와이프로 페이지 이동 (100% 배율에서)</span>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">북마크 · {{ bmCount }}</span>
+<sc-if value="{{ bmEmpty }}"><span style="font-size:12.5px;color:var(--muted)">현재 페이지를 북마크해 두면 빠르게 이동할 수 있습니다.</span></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ bookmarksV }}" as="b"><button onClick="{{ b.go }}" style="height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:{{ b.bg }};color:{{ b.fg }};font:600 12px 'JetBrains Mono',monospace">p.{{ b.p }}</button></sc-for>
+</div>
+</div>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">핵심 메모 · p.{{ pdfPage }}</span>
+<textarea value="{{ memoText }}" onChange="{{ onMemo }}" rows="3" placeholder="이 페이지의 핵심 문장·수치를 기록하세요" style="width:100%;border-radius:10px;border:1px solid var(--line);background:var(--surface2);padding:10px 12px;font-size:14px;line-height:1.5;resize:vertical"></textarea>
+<div style="display:flex;align-items:center;gap:8px">
+<sc-for list="{{ memoColors }}" as="c"><button onClick="{{ c.pick }}" style="width:30px;height:30px;border-radius:50%;border:2px solid {{ c.ring }};background:var(--surface);display:grid;place-items:center;padding:0"><span style="width:18px;height:18px;border-radius:50%;background:{{ c.c }}"></span></button></sc-for>
+<span style="flex:1"></span>
+<button onClick="{{ addMemo }}" style="height:40px;padding:0 18px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:600;font-size:13.5px">메모 저장</button>
+</div>
+<sc-for list="{{ memosV }}" as="m">
+<div style="display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding-top:10px">
+<span style="width:10px;height:10px;border-radius:50%;background:{{ m.c }};margin-top:6px;flex:none"></span>
+<button onClick="{{ m.go }}" style="flex:1;min-width:0;background:none;border:0;text-align:left;padding:0;display:flex;flex-direction:column;gap:3px">
+<span style="font:600 11px 'JetBrains Mono',monospace;color:var(--accent-ink)">p.{{ m.page }} · {{ m.date }}</span>
+<span style="font-size:13.5px;line-height:1.5;white-space:pre-wrap">{{ m.text }}</span>
+</button>
+<button onClick="{{ m.remove }}" style="border:0;background:none;color:var(--muted);font-size:15px;width:28px;height:28px">×</button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isAns }}">
+<sc-if value="{{ ansList }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">대표문제 · {{ topicCount }}</span><button onClick="{{ newTopic }}" style="height:38px;padding:0 14px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:600;font-size:13px">+ 새 문제</button></div>
+<div style="display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none">
+<sc-for list="{{ areaChips }}" as="a" hint-placeholder-count="6"><button onClick="{{ a.onClick }}" style="flex:none;height:34px;padding:0 13px;border-radius:17px;border:1px solid {{ a.bd }};background:{{ a.bg }};color:{{ a.fg }};font-size:12.5px;font-weight:600;white-space:nowrap">{{ a.label }}</button></sc-for>
+</div>
+<sc-if value="{{ topicsEmpty }}"><div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px">이 영역에 등록된 문제가 없습니다.</div></sc-if>
+<sc-for list="{{ topicsV }}" as="tp" hint-placeholder-count="3">
+<button onClick="{{ tp.open }}" style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:6px;align-items:center;width:100%">
+<span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink)">{{ tp.area }}</span>
+<sc-if value="{{ tp.weak }}"><span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--red-soft);color:var(--red)">취약</span></sc-if>
+<span style="flex:1"></span>
+<span style="font:600 11px 'JetBrains Mono',monospace;color:{{ tp.rc }}">{{ tp.review }}</span>
+</div>
+<span style="font-size:15.5px;font-weight:700;line-height:1.45;text-wrap:pretty">{{ tp.title }}</span>
+<span style="font-size:12px;color:var(--muted)">키워드 {{ tp.kwCount }}개 · 예상 분량 {{ tp.pages }}매</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ ansDetail }}">
+<div style="display:flex;flex-direction:column">
+<div style="position:sticky;top:63px;z-index:10;background:var(--bg);display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line)">
+<button onClick="{{ backList }}" style="height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600">← 목록</button>
+<span style="flex:1"></span>
+<button onClick="{{ toggleBlind }}" style="height:38px;padding:0 14px;border-radius:10px;border:1px solid {{ blindBd }};background:{{ blindBg }};color:{{ blindFg }};font-size:12.5px;font-weight:600">{{ blindLabel }}</button>
+<button onClick="{{ editTopic }}" style="height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600">편집</button>
+</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink)">{{ cur.area }}</span>
+<span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--muted)">{{ cur.review }}</span>
+</div>
+<h2 style="margin:0;font-size:19px;line-height:1.45;font-weight:700;text-wrap:pretty">{{ cur.title }}</h2>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">암기 키워드 · {{ cur.kwCount }}</span>
+<sc-if value="{{ notBlind }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ cur.kws }}" as="k"><span style="font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--kw-bg);color:var(--kw-fg)">{{ k.k }}</span></sc-for></div></sc-if>
+<sc-if value="{{ blind }}"><span style="font-size:12.5px;color:var(--muted)">블라인드 모드 · 답안지의 가려진 칸을 탭하세요 ({{ revealedCount }} / {{ kwTotal }})</span></sc-if>
+<sc-if value="{{ cur.hasMn }}"><div style="display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px"><span style="font:600 10px 'JetBrains Mono',monospace;color:var(--accent);flex:none">두문자</span><span style="font-size:13.5px;line-height:1.55;font-weight:500">{{ cur.mn }}</span></div></sc-if>
+</div>
+<div style="display:flex;gap:8px">
+<button onClick="{{ toggleWeak }}" style="flex:1;height:42px;border-radius:10px;border:1px solid {{ weakBd }};background:{{ weakBg }};color:{{ weakFg }};font-size:13px;font-weight:600">{{ weakLabel }}</button>
+<button onClick="{{ practiceThis }}" style="flex:1;height:42px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-size:13px;font-weight:600">25분 실전 쓰기</button>
+</div>
+<sc-if value="{{ blind }}"><div style="display:flex;gap:8px"><button onClick="{{ revealAll }}" style="flex:1;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:12.5px">모두 보기</button><button onClick="{{ hideAll }}" style="flex:1;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:12.5px">다시 가리기</button></div></sc-if>
+
+<div style="background:var(--paper);border:1px solid var(--line2);border-radius:4px;overflow:hidden">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1.5px solid var(--ink2);font-size:11px;color:var(--muted)">
+<div style="padding:6px 10px;border-right:1px solid var(--line2)">교시<div style="font:600 13px 'JetBrains Mono',monospace;color:var(--ink)">2–4</div></div>
+<div style="padding:6px 10px;border-right:1px solid var(--line2)">양식<div style="font:600 13px 'JetBrains Mono',monospace;color:var(--ink)">22줄</div></div>
+<div style="padding:6px 10px">예상 분량<div style="font:600 13px 'JetBrains Mono',monospace;color:var(--ink)">{{ cur.pages }}매</div></div>
+</div>
+<div style="position:relative;padding:0 12px 28px 38px;line-height:28px;font-size:14px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--rule) 27px,var(--rule) 28px)">
+<div style="position:absolute;top:0;bottom:0;left:28px;width:1px;background:var(--margin)"></div>
+<sc-for list="{{ cur.sections }}" as="sec" hint-placeholder-count="5">
+<div style="font-weight:700;color:var(--accent-ink)">{{ sec.head }}</div>
+<sc-if value="{{ sec.hasText }}"><div style="white-space:pre-wrap;word-break:keep-all;color:var(--ink)"><sc-for list="{{ sec.segs }}" as="sg"><sc-if value="{{ sg.plain }}"><span>{{ sg.t }}</span></sc-if><sc-if value="{{ sg.kw }}"><span onClick="{{ sg.tap }}" style="background:{{ sg.bg }};color:{{ sg.fg }};font-weight:600;border-radius:3px;padding:1px 2px;cursor:pointer">{{ sg.t }}</span></sc-if></sc-for></div></sc-if>
+<sc-if value="{{ sec.hasTable }}"><div style="display:grid;grid-template-columns:{{ sec.cols }};border-top:1px solid var(--ink2);border-left:1px solid var(--line2);margin:0 0 0 0;font-size:12.5px;line-height:27px"><sc-for list="{{ sec.cells }}" as="c"><div style="padding:0 6px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);font-weight:{{ c.fw }};background:{{ c.bg }};word-break:keep-all;min-width:0">{{ c.t }}</div></sc-for></div></sc-if>
+</sc-for>
+<div style="text-align:right;font-weight:600">"끝"</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ ansEdit }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:8px">
+<button onClick="{{ cancelEdit }}" style="height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600">취소</button>
+<span style="flex:1;font-size:15px;font-weight:700;text-align:center">{{ editTitle }}</span>
+<button onClick="{{ saveDraft }}" style="height:40px;padding:0 18px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-size:13px;font-weight:600">저장</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12.5px;font-weight:600;color:var(--ink2)">출제 영역</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ draftAreas }}" as="a"><button onClick="{{ a.onClick }}" style="height:34px;padding:0 12px;border-radius:17px;border:1px solid {{ a.bd }};background:{{ a.bg }};color:{{ a.fg }};font-size:12.5px;font-weight:600">{{ a.label }}</button></sc-for></div>
+</div>
+<sc-for list="{{ draftFields }}" as="f">
+<label style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12.5px;font-weight:600;color:var(--ink2)">{{ f.label }}</span>
+<textarea value="{{ f.value }}" onChange="{{ f.onChange }}" rows="{{ f.rows }}" placeholder="{{ f.ph }}" style="width:100%;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:10px 12px;font-size:14px;line-height:1.6;resize:vertical"></textarea>
+</label>
+</sc-for>
+<sc-if value="{{ canDelete }}"><button onClick="{{ deleteTopic }}" style="height:44px;border-radius:10px;border:1px solid var(--red);background:none;color:var(--red);font-size:13px;font-weight:600">이 문제 삭제</button></sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isExam }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{ modesV }}" as="m" hint-placeholder-count="2"><button onClick="{{ m.pick }}" style="border-radius:14px;border:1.5px solid {{ m.bd }};background:{{ m.bg }};padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:700;color:var(--ink)">{{ m.name }}</span><span style="font-size:11.5px;color:var(--muted);line-height:1.4">{{ m.sub }}</span></button></sc-for>
+</div>
+<div style="align-self:center;width:250px;height:250px;border-radius:50%;background:conic-gradient({{ ringColor }} {{ ringDeg }}, var(--surface2) 0);display:grid;place-items:center;margin-top:4px">
+<div style="width:222px;height:222px;border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--muted)">Q{{ qNo }} / {{ qCount }} · {{ timeCaption }}</span>
+<span style="font:600 50px/1 'JetBrains Mono',monospace;letter-spacing:-.02em;color:{{ timeColor }}">{{ timeText }}</span>
+<span style="font:500 12px 'JetBrains Mono',monospace;color:var(--muted)">전체 {{ totalText }} / {{ budgetText }}</span>
+</div>
+</div>
+<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">
+<sc-for list="{{ qDots }}" as="d"><span style="width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:600 11px 'JetBrains Mono',monospace;background:{{ d.bg }};color:{{ d.fg }};border:1px solid {{ d.bd }}">{{ d.n }}</span></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px">
+<button onClick="{{ resetTimer }}" style="height:54px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600">리셋</button>
+<button onClick="{{ playPause }}" style="height:54px;border-radius:14px;border:0;background:{{ playBg }};color:#fff;font-size:16px;font-weight:700">{{ playLabel }}</button>
+<button onClick="{{ nextQ }}" style="height:54px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600">다음 문항</button>
+</div>
+<button onClick="{{ openFinish }}" style="height:46px;border-radius:12px;border:1px solid var(--accent);background:none;color:var(--accent-ink);font-size:13.5px;font-weight:600">종료하고 학습 기록에 저장</button>
+<sc-if value="{{ finishOpen }}">
+<div style="background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;font-weight:700">실전 기록 저장</span>
+<span style="font-size:13px;color:var(--muted)">소요 시간 <strong style="color:var(--ink)">{{ finishMin }}분</strong>이 오늘 학습 시간에 더해집니다.</span>
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:13.5px;font-weight:600">작성 매수</span><div style="display:flex;align-items:center;gap:10px"><button onClick="{{ finSub }}" style="width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:17px">−</button><span style="font:600 20px 'JetBrains Mono',monospace;width:36px;text-align:center">{{ finishSheets }}</span><button onClick="{{ finAdd }}" style="width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:17px">+</button></div></div>
+<div style="display:flex;gap:8px"><button onClick="{{ closeFinish }}" style="flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600">취소</button><button onClick="{{ saveFinish }}" style="flex:2;height:44px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:600">저장</button></div>
+</div>
+</sc-if>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">오늘의 실전 문제</span><button onClick="{{ shuffleTopic }}" style="height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-size:12px">다른 문제</button></div>
+<span style="font-size:15px;font-weight:700;line-height:1.45">{{ examTopic }}</span>
+</div>
+<sc-if value="{{ hasSplits }}">
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted);padding-bottom:6px">문항별 소요 시간</span>
+<sc-for list="{{ splitsV }}" as="sp"><div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font:500 13px 'JetBrains Mono',monospace"><span>Q{{ sp.no }}</span><span style="color:{{ sp.c }}">{{ sp.t }}</span></div></sc-for>
+</div>
+</sc-if>
+<div style="background:var(--surface2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.6;color:var(--ink2)">
+<span style="font-weight:700;color:var(--ink)">시간 배분 가이드</span>
+<span>1교시 · 13문항 중 10문항 선택, 문항당 약 1매·10분</span>
+<span>2~4교시 · 6문항 중 4문항 선택, 문항당 약 3매·25분</span>
+<span>문항 시간이 0이 되면 진동으로 알리고 초과 시간을 붉게 표시합니다.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRev }}">
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:11px;padding:3px">
+<sc-for list="{{ revTabs }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" style="height:38px;border:0;border-radius:9px;font-size:13px;font-weight:600;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }}">{{ o.label }}</button></sc-for>
+</div>
+<sc-if value="{{ isEbb }}">
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font:600 24px 'JetBrains Mono',monospace;color:var(--accent-ink)">{{ dueCount }}</span><span style="font-size:11.5px;color:var(--muted)">오늘 복습</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font:600 24px 'JetBrains Mono',monospace">{{ upCount }}</span><span style="font-size:11.5px;color:var(--muted)">7일 내 예정</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font:600 24px 'JetBrains Mono',monospace;color:var(--red)">{{ weakCount }}</span><span style="font-size:11.5px;color:var(--muted)">취약 토픽</span></div>
+</div>
+<div style="display:flex;align-items:center;gap:0">
+<sc-for list="{{ ivSteps }}" as="s" hint-placeholder-count="5"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></span><span style="font:600 10.5px 'JetBrains Mono',monospace;color:var(--muted)">{{ s }}</span></div></sc-for>
+</div>
+<span style="font-size:11.5px;color:var(--muted);text-align:center">에빙하우스 망각곡선 기반 자동 스케줄 · '헷갈림'은 1일 후로 초기화</span>
+</div>
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted);padding:4px 2px 0">오늘 복습할 토픽</span>
+<sc-if value="{{ dueEmpty }}"><div style="padding:24px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px">오늘 복습 일정을 모두 마쳤습니다.</div></sc-if>
+<sc-for list="{{ dueList }}" as="d">
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:6px;align-items:center"><span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink)">{{ d.area }}</span><span style="font:600 11px 'JetBrains Mono',monospace;color:var(--muted)">{{ d.stage }}</span></div>
+<span style="font-size:15px;font-weight:700;line-height:1.45">{{ d.title }}</span>
+<div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px">
+<button onClick="{{ d.open }}" style="height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:12.5px;font-weight:600">블라인드 암기</button>
+<button onClick="{{ d.again }}" style="height:42px;border-radius:10px;border:1px solid var(--red);background:none;color:var(--red);font-size:12.5px;font-weight:600">헷갈림</button>
+<button onClick="{{ d.ok }}" style="height:42px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-size:12.5px;font-weight:600">기억남</button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ hasUp }}">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted);padding:4px 2px 0">예정</span>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px">
+<sc-for list="{{ upList }}" as="u"><div style="display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font:600 12px 'JetBrains Mono',monospace;color:var(--accent-ink);flex:none;width:44px">{{ u.when }}</span><span style="font-size:13.5px;line-height:1.45">{{ u.title }}</span></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasWeak }}">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--red);padding:4px 2px 0">취약 토픽 집중 관리</span>
+<sc-for list="{{ weakList }}" as="w"><button onClick="{{ w.open }}" style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center"><span style="font-size:13.5px;font-weight:600;line-height:1.45">{{ w.title }}</span><span style="font:600 11px 'JetBrains Mono',monospace;color:var(--red);flex:none">{{ w.fails }}</span></button></sc-for>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isQuiz }}">
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)">
+<span style="font-family:'JetBrains Mono',monospace">{{ quizPos }} · 정답률 {{ quizAcc }}</span>
+<button onClick="{{ toggleOnlyWrong }}" style="height:32px;padding:0 12px;border-radius:16px;border:1px solid {{ owBd }};background:{{ owBg }};color:{{ owFg }};font-size:12px;font-weight:600">오답만 보기</button>
+</div>
+<sc-if value="{{ quizEmpty }}"><div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px">해당하는 카드가 없습니다.</div></sc-if>
+<sc-if value="{{ quizHas }}">
+<button onClick="{{ flip }}" style="min-height:240px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:14px">
+<span style="font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--accent)">{{ qc.src }}</span>
+<span style="font-size:18px;font-weight:700;line-height:1.5;text-wrap:pretty">{{ qc.q }}</span>
+<span style="flex:1"></span>
+<sc-if value="{{ quizShow }}"><div style="border-top:1px dashed var(--line2);padding-top:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:var(--muted)">정답</span><span style="font:600 22px/1.35 'JetBrains Mono','IBM Plex Sans KR',monospace;color:var(--accent-ink)">{{ qc.a }}</span></div></sc-if>
+<sc-if value="{{ quizHidden }}"><span style="font-size:12.5px;color:var(--muted)">탭하여 정답 확인</span></sc-if>
+</button>
+<div style="display:grid;grid-template-columns:52px 1fr 1fr 52px;gap:8px">
+<button onClick="{{ quizPrev }}" style="height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:18px">‹</button>
+<button onClick="{{ quizNg }}" style="height:50px;border-radius:12px;border:1px solid var(--red);background:none;color:var(--red);font-size:14px;font-weight:600">몰랐음</button>
+<button onClick="{{ quizOk }}" style="height:50px;border-radius:12px;border:0;background:var(--btn);color:#fff;font-size:14px;font-weight:600">알았음</button>
+<button onClick="{{ quizNext }}" style="height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:18px">›</button>
+</div>
+</sc-if>
+<span style="font-size:11.5px;line-height:1.55;color:var(--muted);padding:0 2px">샘플 수치는 학습용입니다. 최신 KDS/KR 개정본 원문으로 반드시 확인하고 카드를 직접 보완하세요.</span>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<span style="font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--muted)">카드 추가 · 총 {{ cardCount }}장</span>
+<input value="{{ newQ }}" onChange="{{ onNewQ }}" placeholder="질문 (예: 전차선 최소 높이는?)" style="height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);padding:0 12px;font-size:14px">
+<input value="{{ newA }}" onChange="{{ onNewA }}" placeholder="정답 (수치·근거 조항)" style="height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);padding:0 12px;font-size:14px">
+<button onClick="{{ addCard }}" style="height:42px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:600;font-size:13.5px">카드 추가</button>
+<sc-if value="{{ quizHas }}"><button onClick="{{ delCard }}" style="height:34px;border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline">현재 카드 삭제</button></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}"><div style="position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25)">{{ toast }}</div></sc-if>
+
+<nav style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 6px calc(6px + env(safe-area-inset-bottom))">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button onClick="{{ t.go }}" style="position:relative;background:none;border:0;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ t.color }}">
+<span style="position:absolute;top:0;width:24px;height:3px;border-radius:0 0 3px 3px;background:{{ t.bar }}"></span>
+<span style="font:600 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.8">{{ t.code }}</span>
+<span style="font-size:12.5px;font-weight:600">{{ t.label }}</span>
+<sc-if value="{{ t.hasBadge }}"><span style="position:absolute;top:8px;right:calc(50% - 26px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font:600 10px/17px 'JetBrains Mono',monospace">{{ t.badge }}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const LS='erpe.v1';
+const AREAS=['전차선로','급전계통','변전설비','보호협조','유도장해','신호·통신','정책·신기술'];
+const IV=[1,3,7,15,30];
+const SEC=[['s1','1. 개요'],['s2','2. 구성요소 및 원리'],['s3','3. 특징 및 비교표'],['s4','4. 문제점 및 대책'],['s5','5. 결론 및 향후전망']];
+const MODES={short:{name:'1교시 단답형',per:10,count:10,sp:1,sub:'10분 × 10문항 · 100분'},essay:{name:'2~4교시 서술형',per:25,count:4,sp:3,sub:'25분 × 4문항 · 100분'}};
+const PK=['theme','examDate','stages','logs','topics','cards','pdfMeta'];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const addD=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const diffD=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
+const fmtMin=m=>m<60?m+'분':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
+const freshTimer=mode=>({mode,running:false,qIdx:0,qElapsed:0,total:0,splits:[],last:0,done:false});
+
+const STAGES=[
+['s1','기본이론 및 용어','1교시 단답형 정리',['전기철도 핵심 용어 300선 정리','전기자기학·회로이론 기본 복습','단답형 1매 답안 50개 작성','KDS/KR 용어 정의 암기']],
+['s2','서술형 핵심 토픽 100선','2~4교시 서브노트 완성',['전차선로 20토픽 서브노트','급전계통 20토픽 서브노트','변전설비 20토픽 서브노트','보호협조·유도장해 20토픽 서브노트','신호·통신 연동 20토픽 서브노트']],
+['s3','기출 10개년 분석','시간 배분 실전 쓰기 훈련',['10개년 기출 출제빈도 분석표 작성','1교시 실전 모의 10회 (100분)','2~4교시 실전 모의 10회 (100분)','답안 첨삭 피드백 반영']],
+['s4','최신 정책·신기술','최종 암기 및 회독',['GTX 등 광역급행철도 전철화 정리','고속철도 전철화·속도향상 기술','스마트 유지보수 (IoT·CBM·드론 점검)','회생전력·ESS·탄소중립 동향','최종 서브노트 3회독']]];
+
+const TOPICS=[
+{area:'급전계통',title:'교류 전철화 방식 중 AT 급전방식의 원리 및 특징에 대하여 설명하시오.',
+kws:['50kV','단권변압기','중성점','I/2','유도장해','흡상전류비','보호선(PW)','SSP'],
+mn:"'오중반유' — 50kV 송전 · 중성점 레일 접속 · 반(I/2)씩 분담 · 유도장해 경감",
+s1:'AT 급전방식은 교류 25kV 전철화 구간에서 변전소(SS)가 급전선(F)과 전차선(T) 사이에 50kV를 공급하고, 약 10km 간격으로 설치한 단권변압기(AT)의 중성점을 레일(R)에 접속하여 전차선–레일 간 25kV를 유지하는 방식이다.\n장거리·대용량 급전에 유리하여 고속철도 및 간선 전철화의 표준 방식으로 적용된다.',
+s2:'① 구성: SS(변전소) – SP(급전구분소) – SSP(보조급전구분소), 급전선(F)·전차선(T)·레일(R)·보호선(PW)\n② 원리: AT 권선비 1:1, 중성점을 레일에 접속 → 부하전류 I를 열차 양측 AT가 I/2씩 분담\n③ 전류 분포: 열차가 있는 AT 구간에만 레일 전류가 흐르고 그 외 구간은 F–T 왕복전류로 자계 상쇄 → 유도장해 경감\n④ 전압: F–T 간 50kV 송전으로 동일 전력 대비 전류 1/2, 전압강하 감소',
+s3:'항목 | BT 급전 | AT 급전\n급전전압 | 25kV | 50kV (F–T)\n변전소 간격 | 짧음 | 길다 (약 2배 이상)\n유도장해 | BT 섹션 아크 발생 | 작음\n전압강하 | 큼 | 작음\n대용량 부하 | 불리 | 유리 (고속철도)',
+s4:'① 문제점: AT 누설임피던스에 의한 전압강하, 고장점 표정 복잡, 열차 위치에 따른 레일전위 상승\n② 대책: 흡상전류비 방식 고장점 표정장치 적용, 보호선(PW)·CPW 설치로 레일전위 저감, 저임피던스 AT 채택, SSP 병렬급전 운영으로 전압강하 보상',
+s5:'AT 급전방식은 고속·대용량 수송에 최적화된 방식으로, 향후 GTX 및 고속철도 속도향상 구간에서 회생전력 활용(ESS)과 연계한 스마트 급전계통으로 발전이 예상된다.\n기술사로서 전압강하·유도장해·레일전위를 종합 검토하여 최적 AT 배치를 결정해야 한다.'},
+{area:'보호협조',title:'전기철도 레일 전위 상승의 원인과 억제 대책에 대하여 설명하시오.',
+kws:['누설저항','접촉전압','보폭전압','레일 본드','크로스본드','VLD','등전위 본딩','배류기'],
+mn:"'본크보VL등' — 레일본드 · 크로스본드 · 보호선 · VLD · 등전위 본딩",
+s1:'레일 전위는 귀선전류가 레일을 통해 변전소로 귀환할 때 레일 임피던스와 레일–대지 간 누설저항에 의해 레일과 대지 사이에 발생하는 전위차이다.\n접촉전압·보폭전압에 의한 인체 감전, 신호설비 오동작, 직류구간 전식의 원인이 된다.',
+s2:'① 레일 전위 V = I × Z (귀선전류 × 레일 임피던스), 누설저항이 클수록 전위 상승\n② 원인\n  · 대전류 부하: 고속열차 동시 기동·역행\n  · 귀선로 임피던스 증가: 레일 본드 불량, 레일 단선\n  · 귀선 경로 불연속: 절연이음매, 임피던스본드 불평형\n  · 지락사고 시 고장전류 유입',
+s3:'항목 | 교류(AC) 구간 | 직류(DC) 구간\n주요 영향 | 접촉·보폭전압 | 전식, 접촉전압\n허용 접촉전압(지속) | 60V | 120V\n핵심 대책 | 보호선·접지 강화 | 레일 절연·배류법\n근거 | EN 50122-1 | EN 50122-1·2',
+s4:'① 귀선로 저임피던스화: 레일 본드 보강, 상·하선 크로스본드 설치\n② 보호선(PW)·공통접지망 구축으로 귀선전류 분류\n③ 변전소 간격 단축 및 병렬급전으로 부하전류 분산\n④ 레일전위 제한장치(VLD) 설치로 이상전위 시 대지 단락\n⑤ 승강장·구조물 등전위 본딩\n⑥ 직류구간: 배류기 설치, 레일 절연 강화로 누설전류 억제',
+s5:'레일 전위 관리는 승객·작업자 안전과 신호 신뢰성 확보의 핵심이다.\n향후 실시간 레일전위 모니터링과 CBM 기반 귀선로 상태 진단을 통해 예방적 유지보수 체계로 전환해야 한다.'},
+{area:'변전설비',title:'교류 전기철도의 전원 불평형 원인과 대책(스코트 결선 등)을 설명하시오.',
+kws:['역상전류','스코트','M좌','T좌','√3/2','변형 우드브릿지','SVC','단락용량'],
+mn:"'스M T 역SVC' — 스코트(M·T좌) · 역상전류 · SVC 보상",
+s1:'교류 전기철도는 단상 부하이므로 3상 전력계통에서 수전할 때 상간 부하가 달라져 전압 불평형(역상전류)이 발생한다.\n불평형은 발전기 회전자 과열, 유도전동기 손실 증가, 보호계전기 오동작을 유발하므로 수전 변전소에서 이를 억제해야 한다.',
+s2:'① 원인: 단상 대용량 부하, M좌·T좌 부하 불균형, 수전계통 단락용량 부족\n② 스코트 결선: 3상 → 2상(M좌, T좌) 변환, T좌 권선은 M좌의 √3/2 탭 사용\n③ 원리: M좌·T좌 부하가 같으면 3상측 전류 평형 → 역상전류 최소\n④ 기타 결선: 변형 우드브릿지(1차 중성점 접지 가능), 루프 결선',
+s3:'항목 | 스코트 결선 | 변형 우드브릿지\n상변환 | 3상 → 2상 | 3상 → 2상\n1차 중성점 | 접지 곤란 | 직접접지 가능\n불평형 억제 | 양호 | 양호\n구조 | 단순 | 복잡 (승압변압기 필요)',
+s4:'① 3상 → 2상 변환결선(스코트, 변형 우드브릿지) 채택\n② M좌·T좌 급전구간 부하 균등 배분\n③ SVC·STATCOM 등 무효전력 보상설비 설치\n④ 단락용량이 큰 상위 전압 계통에서 수전\n⑤ 인접 변전소 간 상회전 교번 접속으로 계통측 불평형 상쇄',
+s5:'전원 불평형 대책은 전력계통 품질과 철도 안정성을 동시에 확보하는 설계 핵심 사항이다.\n향후 고속·광역철도 부하 증가에 대비하여 능동형 불평형 보상장치와 실시간 전력품질 감시체계 도입이 요구된다.'}];
+
+const CARDS=[
+['교류 전기철도 표준 급전전압(전차선–레일)은?','단상 AC 25kV, 60Hz','급전계통'],
+['AT 급전방식에서 급전선(F)–전차선(T) 간 전압은?','AC 50kV (F–R 25kV, T–R 25kV)','급전계통'],
+['국내 도시철도 직류 급전의 대표 공칭전압은?','DC 1,500V','급전계통'],
+['AT(단권변압기)의 일반적인 설치 간격은?','약 10km','급전계통'],
+['BT(흡상변압기)의 일반적인 설치 간격은?','약 4km','급전계통'],
+['일반철도 전차선 표준 높이는?','5,200mm','KR · 전차선로'],
+['고속철도 전차선 표준 높이는?','5,080mm','KR · 전차선로'],
+['전차선 편위(지그재그)의 표준값은?','±200mm','KR · 전차선로'],
+['EN 50122-1 교류 허용 접촉전압(장시간 지속)은?','60V (직류 120V)','보호협조'],
+['스코트 결선 T좌 변압기의 탭은 M좌 대비?','√3/2 (약 0.866)','변전설비']];
+
+function seed(){
+  const t=today(),logs={};
+  [[6,90,2],[5,60,1],[3,120,3],[2,75,2],[1,150,4]].forEach(([d,m,s])=>{logs[addD(t,-d)]={m,s}});
+  return {theme:'dark',examDate:'',logs,
+    stages:STAGES.map(([id,title,sub,items],si)=>({id,title,sub,items:items.map((x,i)=>({id:uid(),text:x,done:si===0&&i<2}))})),
+    topics:TOPICS.map(x=>({id:uid(),area:x.area,title:x.title,kws:x.kws,mn:x.mn,s1:x.s1,s2:x.s2,s3:x.s3,s4:x.s4,s5:x.s5,weak:false,review:{stage:0,next:t,fails:0}})),
+    cards:CARDS.map(([q,a,src])=>({id:uid(),q,a,src,ok:0,ng:0})),pdfMeta:{}};
+}
+function load(){const s=seed();try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d)PK.forEach(k=>{if(d[k]!==undefined)s[k]=d[k]})}catch(e){}return s}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function segs(text,kws){
+  const ks=(kws||[]).filter(Boolean).slice().sort((a,b)=>b.length-a.length);
+  if(!ks.length)return [{t:text,kw:false}];
+  const re=new RegExp('('+ks.map(esc).join('|')+')','g');
+  return text.split(re).filter(x=>x!=='').map(x=>({t:x,kw:ks.includes(x)}));
+}
+function estPages(tp){let n=0;SEC.forEach(([k])=>{n+=1;(tp[k]||'').split('\n').forEach(l=>{n+=l.includes('|')?1:Math.max(1,Math.ceil(l.length/30))})});return Math.max(1,Math.ceil(n/22))}
+
+class Component extends DCLogic {
+  state=Object.assign(load(),{tab:'home',openStage:'s1',range:'day',metric:'m',ansFilter:'전체',ansView:'list',curId:null,blind:false,revealed:{},draft:null,newItem:{},revTab:'ebb',quizIdx:0,quizShow:false,onlyWrong:false,newQ:'',newA:'',pdfOpen:null,pdfPage:1,pdfPages:0,pdfZoom:1,pdfLoading:false,memoText:'',memoColor:'amber',timer:freshTimer('short'),finishOpen:false,finishSheets:0,examTopicId:null,toast:''});
+  canvasRef=React.createRef(); wrapRef=React.createRef();
+
+  componentDidMount(){
+    document.documentElement.setAttribute('data-theme',this.state.theme);
+    this._iv=setInterval(()=>this.tick(),250);
+  }
+  componentWillUnmount(){clearInterval(this._iv)}
+  componentDidUpdate(pp,ps){
+    const S=this.state;
+    if(PK.some(k=>ps[k]!==S[k])){try{const o={};PK.forEach(k=>o[k]=S[k]);localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+    if(ps.theme!==S.theme)document.documentElement.setAttribute('data-theme',S.theme);
+    if(S.pdfOpen&&(ps.pdfZoom!==S.pdfZoom||(ps.tab!==S.tab&&S.tab==='lib')))setTimeout(()=>this.renderPdf(),30);
+  }
+  toast(m){this.setState({toast:m});clearTimeout(this._tt);this._tt=setTimeout(()=>this.setState({toast:''}),1800)}
+  go(k){this.setState({tab:k});window.scrollTo(0,0)}
+
+  // logs / stages
+  bump(f,n){const t=today(),c=this.state.logs[t]||{m:0,s:0};this.setState({logs:{...this.state.logs,[t]:{...c,[f]:Math.max(0,c[f]+n)}}})}
+  setStages(fn){this.setState({stages:this.state.stages.map(fn)})}
+  updItem(sid,iid){this.setStages(s=>s.id!==sid?s:{...s,items:s.items.map(i=>i.id===iid?{...i,done:!i.done}:i)})}
+  delItem(sid,iid){this.setStages(s=>s.id!==sid?s:{...s,items:s.items.filter(i=>i.id!==iid)})}
+  addItem(sid){const txt=(this.state.newItem[sid]||'').trim();if(!txt)return;this.setStages(s=>s.id!==sid?s:{...s,items:[...s.items,{id:uid(),text:txt,done:false}]});this.setState({newItem:{...this.state.newItem,[sid]:''}})}
+
+  // timer
+  tick(){const t=this.state.timer;if(!t.running)return;const now=Date.now(),s=Math.floor((now-t.last)/1000);if(s<1)return;const per=MODES[t.mode].per*60,nq=t.qElapsed+s;
+    if(t.qElapsed<per&&nq>=per){try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){};this.toast('문항 제한시간 종료')}
+    this.setState({timer:{...t,qElapsed:nq,total:t.total+s,last:t.last+s*1000}})}
+  setTimer(p){this.setState({timer:{...this.state.timer,...p}})}
+  nextQ(){const t=this.state.timer,M=MODES[t.mode];if(t.done)return;if(!t.running&&t.total===0)return this.toast('먼저 시작하세요');
+    const splits=[...t.splits,t.qElapsed];
+    if(t.qIdx+1>=M.count){this.setState({timer:{...t,splits,running:false,done:true,qElapsed:0},finishOpen:true,finishSheets:M.count*M.sp});this.toast('모든 문항 완료')}
+    else this.setTimer({splits,qIdx:t.qIdx+1,qElapsed:0})}
+  openFinish(){const t=this.state.timer,M=MODES[t.mode];if(t.total<1)return this.toast('기록할 시간이 없습니다');const n=t.splits.length+(t.qElapsed>0&&!t.done?1:0);this.setState({finishOpen:true,finishSheets:Math.max(1,n*M.sp),timer:{...t,running:false}})}
+  saveFinish(){const t=this.state.timer,d=today(),c=this.state.logs[d]||{m:0,s:0};this.setState({logs:{...this.state.logs,[d]:{m:c.m+Math.max(1,Math.round(t.total/60)),s:c.s+this.state.finishSheets}},finishOpen:false,timer:freshTimer(t.mode)});this.toast('오늘 학습 기록에 저장했습니다')}
+
+  // topics
+  setTopic(id,fn){this.setState({topics:this.state.topics.map(x=>x.id===id?fn(x):x)})}
+  review(id,ok){const t=today();this.setTopic(id,x=>{const r=x.review||{stage:0,fails:0};if(ok){const st=r.stage+1;return {...x,review:{...r,stage:st,next:st>=5?addD(t,60):addD(t,IV[st])}}}return {...x,review:{...r,stage:0,next:addD(t,1),fails:(r.fails||0)+1}}});this.toast(ok?'다음 복습 일정이 연장되었습니다':'내일 다시 복습합니다')}
+  openTopic(id,blind){this.setState({tab:'ans',ansView:'detail',curId:id,blind:!!blind,revealed:{}});window.scrollTo(0,0)}
+  saveDraft(){const d=this.state.draft;if(!d.title.trim())return this.toast('문제를 입력하세요');
+    const kws=d.kw.split(/[,，\n]/).map(x=>x.trim()).filter(Boolean);
+    const body={area:d.area,title:d.title.trim(),kws,mn:d.mn.trim(),s1:d.s1,s2:d.s2,s3:d.s3,s4:d.s4,s5:d.s5};
+    if(d.id){this.setTopic(d.id,x=>({...x,...body}));this.setState({ansView:'detail',curId:d.id,draft:null})}
+    else{const id=uid();this.setState({topics:[{id,...body,weak:false,review:{stage:0,next:addD(today(),1),fails:0}},...this.state.topics],ansView:'detail',curId:id,draft:null})}
+    this.toast('저장했습니다');window.scrollTo(0,0)}
+
+  // pdf
+  idb(){if(this._db)return Promise.resolve(this._db);return new Promise((res,rej)=>{const r=indexedDB.open('erpe-pdf',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>{this._db=r.result;res(r.result)};r.onerror=()=>rej(r.error)})}
+  async idbDo(mode,fn){const db=await this.idb();return new Promise((res,rej)=>{const tx=db.transaction('files',mode);const rq=fn(tx.objectStore('files'));tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error)})}
+  async waitLib(){for(let i=0;i<100;i++){if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return window.pdfjsLib}await new Promise(r=>setTimeout(r,100))}throw new Error('pdf.js load fail')}
+  setMeta(id,fn){this.setState({pdfMeta:{...this.state.pdfMeta,[id]:fn(this.state.pdfMeta[id])}})}
+  async onUpload(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const id='p'+Date.now();
+    try{await this.idbDo('readwrite',st=>st.put(f,id))}catch(err){return this.toast('저장 공간이 부족합니다')}
+    this.setState({pdfMeta:{...this.state.pdfMeta,[id]:{name:f.name,size:f.size,added:today(),bookmarks:[],memos:[],lastPage:1}}});this.toast('업로드 완료');this.openPdf(id)}
+  async openPdf(id){const m=this.state.pdfMeta[id];this.setState({pdfOpen:id,pdfLoading:true,pdfPage:m.lastPage||1,pdfPages:0,pdfZoom:1,memoText:''});
+    try{const blob=await this.idbDo('readonly',st=>st.get(id));if(!blob){this.setState({pdfLoading:false});return this.toast('파일을 찾을 수 없습니다')}
+      const lib=await this.waitLib();this._doc=await lib.getDocument({data:await blob.arrayBuffer()}).promise;
+      this.setState({pdfPages:this._doc.numPages,pdfLoading:false,pdfPage:Math.min(m.lastPage||1,this._doc.numPages)},()=>this.renderPdf())}
+    catch(err){this.setState({pdfLoading:false});this.toast('PDF를 열 수 없습니다')}}
+  async renderPdf(){const doc=this._doc,c=this.canvasRef.current,w=this.wrapRef.current;if(!doc||!c||!w)return;
+    const page=await doc.getPage(this.state.pdfPage);const base=page.getViewport({scale:1});const css=(w.clientWidth-20)/base.width*this.state.pdfZoom;const dpr=window.devicePixelRatio||1;const vp=page.getViewport({scale:css*dpr});
+    if(this._task){try{this._task.cancel()}catch(e){}}
+    c.width=vp.width;c.height=vp.height;c.style.width=vp.width/dpr+'px';c.style.height=vp.height/dpr+'px';
+    this._task=page.render({canvasContext:c.getContext('2d'),viewport:vp});try{await this._task.promise}catch(e){}}
+  setPage(n){const S=this.state;n=Math.max(1,Math.min(S.pdfPages||1,n));if(n===S.pdfPage)return;this.setState({pdfPage:n},()=>this.renderPdf());this.setMeta(S.pdfOpen,m=>({...m,lastPage:n}));if(this.wrapRef.current)this.wrapRef.current.scrollTop=0}
+
+  homeVals(t){
+    const S=this.state,all=S.stages.flatMap(s=>s.items),done=all.filter(i=>i.done).length,overall=all.length?Math.round(done/all.length*100):0;
+    let dday='D-?',examDateText='시험일을 설정하세요';
+    if(S.examDate){const n=diffD(t,S.examDate);dday=n>0?'D-'+n:n===0?'D-DAY':'D+'+(-n);examDateText=S.examDate.replace(/-/g,'.')+' 시행'}
+    const lg=S.logs[t]||{m:0,s:0};let st=0,d=lg.m>0?t:addD(t,-1);while((S.logs[d]||{}).m>0){st++;d=addD(d,-1)}
+    const val=o=>o?(S.metric==='m'?o.m:o.s):0,raw=[];
+    if(S.range==='day'){for(let i=6;i>=0;i--){const dd=addD(t,-i);raw.push({label:i===0?'오늘':'일월화수목금토'[new Date(dd+'T00:00:00').getDay()],v:val(S.logs[dd]),cur:i===0})}}
+    else{const dow=(new Date(t+'T00:00:00').getDay()+6)%7,mon=addD(t,-dow);for(let w=7;w>=0;w--){const ws=addD(mon,-7*w);let sum=0;for(let k=0;k<7;k++)sum+=val(S.logs[addD(ws,k)]);raw.push({label:ws.slice(5).replace('-','/'),v:sum,cur:w===0})}}
+    const max=Math.max(1,...raw.map(r=>r.v));
+    const bars=raw.map(r=>({label:r.label,v:r.v?(S.metric==='m'?(r.v/60).toFixed(1).replace(/\.0$/,'')+'h':r.v+'매'):'',h:Math.max(3,Math.round(r.v/max*100))+'px',bg:r.cur?'var(--accent)':'var(--accent-soft)',lc:r.cur?'var(--ink)':'var(--muted)'}));
+    let wm=0,wsh=0;for(let i=0;i<7;i++){const o=S.logs[addD(t,-i)];if(o){wm+=o.m;wsh+=o.s}}
+    const seg=(cur,opts,key)=>opts.map(([k,l])=>({label:l,onClick:()=>this.setState({[key]:k}),bg:cur===k?'var(--surface)':'transparent',fg:cur===k?'var(--ink)':'var(--muted)',sh:cur===k?'0 1px 3px rgba(0,0,0,.15)':'none'}));
+    const metricOpts=[['m','학습 시간'],['s','답안 매수']].map(([k,l])=>({label:l,onClick:()=>this.setState({metric:k}),bg:S.metric===k?'var(--btn)':'var(--surface)',fg:S.metric===k?'#fff':'var(--muted)'}));
+    const stagesV=S.stages.map((s,i)=>{const dn=s.items.filter(x=>x.done).length,pct=s.items.length?Math.round(dn/s.items.length*100):0,open=S.openStage===s.id;
+      return {code:'S'+(i+1),title:s.title,sub:s.sub,pct,barW:pct+'%',doneText:dn+' / '+s.items.length+' 완료',chev:open?'접기 ▲':'체크리스트 ▼',open,toggle:()=>this.setState({openStage:open?null:s.id}),
+        items:s.items.map(it=>({text:it.text,mark:it.done?'✓':'',bg:it.done?'var(--btn)':'transparent',bd:it.done?'var(--btn)':'var(--line2)',fg:it.done?'var(--muted)':'var(--ink)',deco:it.done?'line-through':'none',toggle:()=>this.updItem(s.id,it.id),remove:()=>this.delItem(s.id,it.id)})),
+        newText:S.newItem[s.id]||'',onNew:e=>this.setState({newItem:{...this.state.newItem,[s.id]:e.target.value}}),add:()=>this.addItem(s.id)}});
+    return {dday,examDateText,examDate:S.examDate,onExamDate:e=>this.setState({examDate:e.target.value}),overall,overallW:overall+'%',overallText:done+' / '+all.length+' 항목',
+      todayText:t.slice(5).replace('-','.'),streak:st,todayMin:fmtMin(lg.m),todaySheets:lg.s,
+      subMin:()=>this.bump('m',-15),addMin15:()=>this.bump('m',15),addMin30:()=>this.bump('m',30),subSheet:()=>this.bump('s',-1),addSheet:()=>this.bump('s',1),
+      rangeOpts:seg(S.range,[['day','일간'],['week','주간']],'range'),metricOpts,bars,weekMin:fmtMin(wm),weekSheets:wsh,
+      clearLogs:()=>{if(confirm('학습 기록을 모두 지울까요?'))this.setState({logs:{}})},stagesV,
+      resetAll:()=>{if(confirm('모든 데이터를 초기 샘플 상태로 되돌릴까요? (PDF 파일 목록 포함)'))this.setState({...seed(),theme:this.state.theme})}};
+  }
+
+  libVals(){
+    const S=this.state,id=S.pdfOpen,m=id&&S.pdfMeta[id];
+    const pdfList=Object.entries(S.pdfMeta).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,x])=>({name:x.name,meta:(x.size/1048576).toFixed(1)+'MB · p.'+(x.lastPage||1)+' · 북마크 '+x.bookmarks.length+' · 메모 '+x.memos.length,open:()=>this.openPdf(k),
+      remove:async()=>{if(!confirm('"'+x.name+'" 자료와 메모를 삭제할까요?'))return;try{await this.idbDo('readwrite',st=>st.delete(k))}catch(e){};const pm={...this.state.pdfMeta};delete pm[k];this.setState({pdfMeta:pm})}}));
+    const v={pdfList,pdfCount:pdfList.length,pdfEmpty:!pdfList.length,pdfClosed:!m,pdfIsOpen:!!m,onUpload:e=>this.onUpload(e)};
+    if(!m)return v;
+    const isBm=m.bookmarks.includes(S.pdfPage),COL={amber:'var(--amber)',blue:'var(--accent)',red:'var(--red)'};
+    return Object.assign(v,{pdfName:m.name,pdfPage:S.pdfPage,pdfPages:S.pdfPages||'–',pdfLoading:S.pdfLoading,zoomPct:Math.round(S.pdfZoom*100)+'%',
+      closePdf:()=>{this._doc=null;this.setState({pdfOpen:null})},prevPage:()=>this.setPage(S.pdfPage-1),nextPage:()=>this.setPage(S.pdfPage+1),onPageRange:e=>this.setPage(+e.target.value),
+      zoomIn:()=>this.setState({pdfZoom:Math.min(3,+(S.pdfZoom+.25).toFixed(2))}),zoomOut:()=>this.setState({pdfZoom:Math.max(.5,+(S.pdfZoom-.25).toFixed(2))}),
+      onTS:e=>{this._tx=e.touches[0].clientX;this._ty=e.touches[0].clientY},onTE:e=>{const dx=e.changedTouches[0].clientX-this._tx,dy=e.changedTouches[0].clientY-this._ty;if(this.state.pdfZoom<=1&&Math.abs(dx)>60&&Math.abs(dy)<60)this.setPage(this.state.pdfPage+(dx<0?1:-1))},
+      toggleBm:()=>{this.setMeta(id,x=>({...x,bookmarks:isBm?x.bookmarks.filter(p=>p!==S.pdfPage):[...x.bookmarks,S.pdfPage].sort((a,b)=>a-b)}));this.toast(isBm?'북마크 해제':'p.'+S.pdfPage+' 북마크')},
+      bmLabel:isBm?'★ 북마크됨':'☆ 북마크',bmBg:isBm?'var(--kw-bg)':'var(--surface)',bmFg:isBm?'var(--kw-fg)':'var(--ink)',bmBd:isBm?'var(--amber)':'var(--line)',
+      bmCount:m.bookmarks.length,bmEmpty:!m.bookmarks.length,bookmarksV:m.bookmarks.map(p=>({p,go:()=>this.setPage(p),bg:p===S.pdfPage?'var(--btn)':'var(--surface2)',fg:p===S.pdfPage?'#fff':'var(--ink)'})),
+      memoText:S.memoText,onMemo:e=>this.setState({memoText:e.target.value}),
+      memoColors:Object.keys(COL).map(k=>({c:COL[k],ring:S.memoColor===k?'var(--ink)':'transparent',pick:()=>this.setState({memoColor:k})})),
+      addMemo:()=>{const tx=S.memoText.trim();if(!tx)return this.toast('메모 내용을 입력하세요');this.setMeta(id,x=>({...x,memos:[{id:uid(),page:S.pdfPage,text:tx,color:S.memoColor,date:today().slice(5).replace('-','.')},...x.memos]}));this.setState({memoText:''});this.toast('메모 저장')},
+      memosV:m.memos.slice().sort((a,b)=>a.page-b.page).map(x=>({...x,c:COL[x.color]||COL.amber,go:()=>this.setPage(x.page),remove:()=>this.setMeta(id,y=>({...y,memos:y.memos.filter(z=>z.id!==x.id)}))}))});
+  }
+
+  reviewText(tp,t){const r=tp.review;if(!r)return ['미등록','var(--muted)'];if(r.stage>=5)return ['복습 완료','var(--green)'];const n=diffD(t,r.next);return n<=0?['오늘 복습','var(--red)']:['D-'+n+' 복습','var(--muted)']}
+
+  ansVals(t){
+    const S=this.state,v={};
+    v.areaChips=['전체',...AREAS].map(a=>({label:a,onClick:()=>this.setState({ansFilter:a}),bg:S.ansFilter===a?'var(--btn)':'var(--surface)',fg:S.ansFilter===a?'#fff':'var(--ink2)',bd:S.ansFilter===a?'var(--btn)':'var(--line)'}));
+    const list=S.topics.filter(x=>S.ansFilter==='전체'||x.area===S.ansFilter);
+    v.topicsV=list.map(x=>{const [r,rc]=this.reviewText(x,t);return {title:x.title,area:x.area,weak:x.weak||(x.review&&x.review.fails>=2),review:r,rc,kwCount:x.kws.length,pages:estPages(x),open:()=>this.openTopic(x.id)}});
+    v.topicCount=S.topics.length;v.topicsEmpty=!list.length;
+    const cur=S.topics.find(x=>x.id===S.curId);
+    v.ansList=S.ansView==='list'||(S.ansView==='detail'&&!cur);v.ansDetail=S.ansView==='detail'&&!!cur;v.ansEdit=S.ansView==='edit'&&!!S.draft;
+    v.newTopic=()=>{this.setState({ansView:'edit',draft:{id:null,area:S.ansFilter!=='전체'?S.ansFilter:AREAS[0],title:'',kw:'',mn:'',s1:'',s2:'',s3:'항목 | A 방식 | B 방식\n',s4:'',s5:''}});window.scrollTo(0,0)};
+    v.backList=()=>this.setState({ansView:'list',blind:false});
+    if(cur){
+      let kwTotal=0;const rev=S.revealed;
+      const sections=SEC.map(([k,head],si)=>{const lines=(cur[k]||'').split('\n'),tl=lines.filter(l=>l.includes('|')),txt=lines.filter(l=>!l.includes('|')).join('\n').replace(/\n+$/,'');
+        const sg=txt?segs(txt,cur.kws).map((s,j)=>{const key=si+'-'+j;if(s.kw)kwTotal++;const hid=S.blind&&!rev[key];
+          return {t:s.t,plain:!s.kw,kw:s.kw,bg:!S.blind?'var(--kw-bg)':hid?'var(--hide)':'var(--green-soft)',fg:!S.blind?'var(--kw-fg)':hid?'transparent':'var(--green)',tap:()=>S.blind&&this.setState({revealed:{...this.state.revealed,[key]:!this.state.revealed[key]}})}}):[];
+        const rows=tl.map(l=>l.split('|').map(c=>c.trim())),cols=rows.length?Math.max(...rows.map(r=>r.length)):0,cells=[];
+        rows.forEach((r,ri)=>{for(let c=0;c<cols;c++)cells.push({t:r[c]||'',fw:ri===0||c===0?'700':'400',bg:ri===0?'var(--accent-soft)':'transparent'})});
+        return {head,hasText:!!txt,segs:sg,hasTable:!!rows.length,cells,cols:cols?'minmax(0,.8fr) repeat('+(cols-1)+',minmax(0,1fr))':'1fr'}});
+      const [r]=this.reviewText(cur,t),isWeak=!!cur.weak;
+      Object.assign(v,{cur:{title:cur.title,area:cur.area,review:r,kws:cur.kws.map(k=>({k})),kwCount:cur.kws.length,mn:cur.mn,hasMn:!!cur.mn,pages:estPages(cur),sections},
+        blind:S.blind,notBlind:!S.blind,kwTotal,revealedCount:Object.values(rev).filter(Boolean).length,
+        blindLabel:S.blind?'블라인드 ON':'블라인드',blindBg:S.blind?'var(--btn)':'var(--surface)',blindFg:S.blind?'#fff':'var(--ink)',blindBd:S.blind?'var(--btn)':'var(--line)',
+        toggleBlind:()=>this.setState({blind:!S.blind,revealed:{}}),hideAll:()=>this.setState({revealed:{}}),
+        revealAll:()=>{const o={};sections.forEach((s,si)=>s.segs.forEach((g,j)=>{if(g.kw)o[si+'-'+j]=true}));this.setState({revealed:o})},
+        weakLabel:isWeak?'취약 토픽 해제':'취약 토픽 표시',weakBg:isWeak?'var(--red-soft)':'var(--surface)',weakFg:isWeak?'var(--red)':'var(--ink)',weakBd:isWeak?'var(--red)':'var(--line)',
+        toggleWeak:()=>this.setTopic(cur.id,x=>({...x,weak:!x.weak})),
+        practiceThis:()=>{this.setState({tab:'exam',timer:freshTimer('essay'),examTopicId:cur.id,finishOpen:false});window.scrollTo(0,0)},
+        editTopic:()=>{this.setState({ansView:'edit',draft:{id:cur.id,area:cur.area,title:cur.title,kw:cur.kws.join(', '),mn:cur.mn||'',s1:cur.s1,s2:cur.s2,s3:cur.s3,s4:cur.s4,s5:cur.s5}});window.scrollTo(0,0)}});
+    } else v.cur={sections:[],kws:[]};
+    const d=S.draft;
+    if(d){const set=k=>e=>this.setState({draft:{...this.state.draft,[k]:e.target.value}});
+      const F=[['title','문제',2,'예) 커티너리 조가방식의 종류와 특징을 설명하시오'],['kw','암기 키워드 (쉼표 구분 · 블라인드 대상)',2,'예) 50kV, 단권변압기, 중성점'],['mn','두문자 암기법',2,"예) '오중반유' — 50kV·중성점·반분담·유도장해"],
+        ['s1','1. 개요',4,'정의 · 적용 배경 · 필요성'],['s2','2. 구성요소 및 원리',6,'① 구성 ② 원리 ③ 수식/계통도 설명'],['s3','3. 특징 및 비교표 ( | 로 열 구분 )',5,'항목 | A | B'],['s4','4. 문제점 및 대책',6,'① 문제점 ② 대책'],['s5','5. 결론 및 향후전망',4,'기술사 관점의 제언']];
+      Object.assign(v,{editTitle:d.id?'답안 편집':'새 대표문제',canDelete:!!d.id,
+        draftAreas:AREAS.map(a=>({label:a,onClick:()=>this.setState({draft:{...this.state.draft,area:a}}),bg:d.area===a?'var(--btn)':'var(--surface)',fg:d.area===a?'#fff':'var(--ink2)',bd:d.area===a?'var(--btn)':'var(--line)'})),
+        draftFields:F.map(([k,label,rows,ph])=>({label,rows,ph,value:d[k],onChange:set(k)})),
+        cancelEdit:()=>this.setState({ansView:d.id?'detail':'list',draft:null}),saveDraft:()=>this.saveDraft(),
+        deleteTopic:()=>{if(!confirm('이 문제를 삭제할까요?'))return;this.setState({topics:this.state.topics.filter(x=>x.id!==d.id),ansView:'list',draft:null,curId:null})}});
+    } else Object.assign(v,{draftAreas:[],draftFields:[]});
+    return v;
+  }
+
+  examVals(){
+    const S=this.state,t=S.timer,M=MODES[t.mode],per=M.per*60,rem=per-t.qElapsed,over=rem<0;
+    const modesV=Object.keys(MODES).map(k=>({name:MODES[k].name,sub:MODES[k].sub,bd:t.mode===k?'var(--accent)':'var(--line)',bg:t.mode===k?'var(--accent-soft)':'var(--surface)',
+      pick:()=>{if(t.mode===k)return;if(t.total>0&&!confirm('진행 중인 타이머를 초기화할까요?'))return;this.setState({timer:freshTimer(k),finishOpen:false})}}));
+    const qDots=Array.from({length:M.count},(_,i)=>{const dn=i<t.splits.length,cu=i===t.qIdx&&!t.done;return {n:i+1,bg:dn?'var(--btn)':cu?'var(--accent-soft)':'var(--surface)',fg:dn?'#fff':cu?'var(--accent-ink)':'var(--muted)',bd:dn?'var(--btn)':cu?'var(--accent)':'var(--line)'}});
+    const topics=S.topics,et=topics.find(x=>x.id===S.examTopicId)||topics[0];
+    return {modesV,qNo:Math.min(t.qIdx+1,M.count),qCount:M.count,timeCaption:over?'초과':'잔여',timeText:(over?'+':'')+mmss(Math.abs(rem)),
+      timeColor:over?'var(--red)':rem<=120&&t.total>0?'var(--amber)':'var(--ink)',ringDeg:Math.min(360,t.qElapsed/per*360).toFixed(1)+'deg',ringColor:over?'var(--red)':rem<=120?'var(--amber)':'var(--accent)',
+      totalText:mmss(t.total),budgetText:mmss(per*M.count),qDots,
+      playLabel:t.running?'일시정지':t.done?'완료':t.total>0?'계속':'시작',playBg:t.running?'var(--ink2)':'var(--btn)',
+      playPause:()=>{if(t.done)return;this.setTimer(t.running?{running:false}:{running:true,last:Date.now()})},
+      resetTimer:()=>{if(t.total>0&&!confirm('타이머를 초기화할까요?'))return;this.setState({timer:freshTimer(t.mode),finishOpen:false})},
+      nextQ:()=>this.nextQ(),openFinish:()=>this.openFinish(),finishOpen:S.finishOpen,finishMin:Math.max(1,Math.round(t.total/60)),finishSheets:S.finishSheets,
+      finAdd:()=>this.setState({finishSheets:S.finishSheets+1}),finSub:()=>this.setState({finishSheets:Math.max(0,S.finishSheets-1)}),closeFinish:()=>this.setState({finishOpen:false}),saveFinish:()=>this.saveFinish(),
+      hasSplits:t.splits.length>0,splitsV:t.splits.map((s,i)=>({no:i+1,t:mmss(s),c:s>per?'var(--red)':'var(--ink)'})),
+      examTopic:et?et.title:'대표문제를 먼저 추가하세요',
+      shuffleTopic:()=>{if(topics.length<2)return;let n;do{n=topics[Math.floor(Math.random()*topics.length)]}while(et&&n.id===et.id);this.setState({examTopicId:n.id})}};
+  }
+
+  revVals(t,due){
+    const S=this.state,seg=[['ebb','에빙하우스 복습'],['quiz','KDS/KR 수치 퀴즈']].map(([k,l])=>({label:l,onClick:()=>this.setState({revTab:k}),bg:S.revTab===k?'var(--surface)':'transparent',fg:S.revTab===k?'var(--ink)':'var(--muted)',sh:S.revTab===k?'0 1px 3px rgba(0,0,0,.15)':'none'}));
+    const up=S.topics.filter(x=>x.review&&x.review.stage<5&&x.review.next>t&&x.review.next<=addD(t,7)).sort((a,b)=>a.review.next.localeCompare(b.review.next));
+    const weak=S.topics.filter(x=>x.weak||(x.review&&x.review.fails>=2));
+    const deck=S.onlyWrong?S.cards.filter(c=>c.ng>c.ok):S.cards,n=deck.length,idx=n?S.quizIdx%n:0,qc=deck[idx];
+    const ok=S.cards.reduce((a,c)=>a+c.ok,0),ng=S.cards.reduce((a,c)=>a+c.ng,0);
+    const mark=good=>{if(!qc)return;this.setState({cards:this.state.cards.map(c=>c.id===qc.id?{...c,ok:c.ok+(good?1:0),ng:c.ng+(good?0:1)}:c),quizIdx:idx+1,quizShow:false})};
+    return {revTabs:seg,isEbb:S.revTab==='ebb',isQuiz:S.revTab==='quiz',dueCount:due.length,upCount:up.length,weakCount:weak.length,ivSteps:IV.map(d=>'D+'+d),dueEmpty:!due.length,
+      dueList:due.map(x=>({title:x.title,area:x.area,stage:(x.review.stage+1)+'회차 · 통과 시 '+IV[Math.min(x.review.stage+1,4)]+'일 후',open:()=>this.openTopic(x.id,true),ok:()=>this.review(x.id,true),again:()=>this.review(x.id,false)})),
+      hasUp:up.length>0,upList:up.map(x=>({title:x.title,when:'D-'+diffD(t,x.review.next)})),
+      hasWeak:weak.length>0,weakList:weak.map(x=>({title:x.title,fails:'헷갈림 '+((x.review&&x.review.fails)||0)+'회',open:()=>this.openTopic(x.id,true)})),
+      quizPos:n?(idx+1)+' / '+n:'0 / 0',quizAcc:ok+ng?Math.round(ok/(ok+ng)*100)+'%':'–',quizEmpty:!n,quizHas:!!n,qc:qc||{},quizShow:S.quizShow,quizHidden:!S.quizShow,
+      flip:()=>this.setState({quizShow:!S.quizShow}),quizOk:()=>mark(true),quizNg:()=>mark(false),
+      quizPrev:()=>this.setState({quizIdx:(idx-1+n)%Math.max(1,n),quizShow:false}),quizNext:()=>this.setState({quizIdx:idx+1,quizShow:false}),
+      owBg:S.onlyWrong?'var(--red-soft)':'var(--surface)',owFg:S.onlyWrong?'var(--red)':'var(--muted)',owBd:S.onlyWrong?'var(--red)':'var(--line)',toggleOnlyWrong:()=>this.setState({onlyWrong:!S.onlyWrong,quizIdx:0,quizShow:false}),
+      cardCount:S.cards.length,newQ:S.newQ,newA:S.newA,onNewQ:e=>this.setState({newQ:e.target.value}),onNewA:e=>this.setState({newA:e.target.value}),
+      addCard:()=>{if(!S.newQ.trim()||!S.newA.trim())return this.toast('질문과 정답을 입력하세요');this.setState({cards:[...S.cards,{id:uid(),q:S.newQ.trim(),a:S.newA.trim(),src:'MY CARD',ok:0,ng:0}],newQ:'',newA:''});this.toast('카드 추가')},
+      delCard:()=>{if(qc&&confirm('현재 카드를 삭제할까요?'))this.setState({cards:S.cards.filter(c=>c.id!==qc.id),quizShow:false})}};
+  }
+
+  renderVals(){
+    const S=this.state,t=today(),due=S.topics.filter(x=>x.review&&x.review.stage<5&&x.review.next<=t);
+    const TD=[['home','로드맵','RM','합격 로드맵'],['lib','자료실','PDF','자료 학습실'],['ans','답안','ANS','대표문제 답안'],['exam','실전','EXAM','실전 답안 타이머'],['rev','복습','REV','복습 · 암기']];
+    const tabs=TD.map(([k,l,c])=>({label:l,code:c,go:()=>this.go(k),color:S.tab===k?'var(--accent-ink)':'var(--muted)',bar:S.tab===k?'var(--accent)':'transparent',hasBadge:k==='rev'&&due.length>0,badge:String(due.length)}));
+    return Object.assign({tabs,headerTitle:(TD.find(x=>x[0]===S.tab)||TD[0])[3],themeLabel:S.theme==='dark'?'라이트':'다크',toggleTheme:()=>this.setState({theme:S.theme==='dark'?'light':'dark'}),
+      isHome:S.tab==='home',isLib:S.tab==='lib',isAns:S.tab==='ans',isExam:S.tab==='exam',isRev:S.tab==='rev',toast:S.toast,hasToast:!!S.toast,canvasRef:this.canvasRef,wrapRef:this.wrapRef},
+      this.homeVals(t),this.libVals(),this.ansVals(t),this.examVals(),this.revVals(t,due));
+  }
+}
+</script>
+</body>
+</html>
